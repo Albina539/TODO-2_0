@@ -1,0 +1,136 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: bisque;
+}
+
+p,
+body {
+  margin: 0;
+}
+
+.header {
+  width: 100%;
+  height: 130px;
+  background-color: rgb(255, 245, 240);
+  color: rgb(226, 43, 107);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+
+  h1 {
+    text-shadow: 6px 3px 0px rosybrown;
+  }
+}
+
+.add-input-container {
+  width: 100%;
+  max-width: 500px;
+  height: 50px;
+  margin: 30px auto;
+  padding: 0px 10px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 15px;
+
+  .add-todo-btn {
+    font-size: 20px;
+    flex-grow: 1;
+    user-select: none;
+    border-radius: 10px;
+  }
+}
+
+.search-input-container {
+  width: 100%;
+  max-width: 500px;
+  height: 50px;
+  margin: 0 auto 30px;
+  padding: 0px 10px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.add-todo-input,
+.search-input {
+  border: none;
+  font-size: 20px;
+  flex-grow: 3;
+  border-radius: 10px;
+}
+
+.todo-list-container {
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 15px;
+
+  .todo {
+    height: 60px;
+    padding: 0 10px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    background-color: rgb(255, 245, 240);
+    box-shadow: 0 0 15px 1px rosybrown;
+    border-radius: 5px;
+  }
+
+  .todo-checkbox {
+    accent-color: rgb(17, 172, 110);
+    width: 30px;
+    height: 30px;
+  }
+
+  .todo-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin: 0;
+
+    .todo-text {
+      margin: 0 0 3px 0;
+    }
+
+    .todo-creation-date {
+      font-size: 12px;
+      font-style: italic;
+    }
+  }
+
+  .remove-todo-btn {
+    background-color: rosybrown;
+    border: none;
+    color: rgb(255, 255, 255);
+    padding: 5px 10px;
+    background-color: rgb(226, 43, 107);
+    cursor: pointer;
+
+    &:disabled {
+      background-color: rosybrown;
+      cursor: not-allowed;
+    }
+  }
+
+  .todo:has(.todo-checkbox:checked) {
+    background-color: rgb(21, 234, 149);
+  }
+
+  .todo-checkbox:checked ~ .todo-info {
+    text-decoration: line-through;
+  }
+}
